@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Porfolio SamuferDev | FullStack Developer</title>
+    <!-- Importación de Google Fonts (descomentada para que funcione el estilo Inter) -->
+    <!-- <link href="https://fonts.googleapis.com" rel="stylesheet"> -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="loader-wrapper">
+        <div class="loader">
+            <div class="loader__circle"></div>
+            <span class="loader__text">SamDev<span class="highlight">.</span>init()</span>
+        </div>
+    </div>
+
+    <!-- 1. NAVEGACIÓN -->
+    <header class="navbar">
+        <div class="navbar__logo">SamuferDev | Porfolio beta</div>
+            <!-- Contenedor para agrupar iconos y separarlos del menú -->
+            <div class="navbar__socials">
+                <a href="https://github.com/Samufer" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                        </path>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/samufer-dev" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect x="2" y="9" width="4" height="12"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                </a>
+            </div>
+        <!-- Nuevo Botón Hamburguesa -->
+
+        <button class="navbar__toggle" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <nav class="navbar__nav">
+            <ul class="navbar__links">
+                <li><a href="#home" class="navbar__link">Home</a></li>
+                <li><a href="#about" class="navbar__link">About Me</a></li>
+                <li><a href="#skills" class="navbar__link">Skills</a></li>
+                <li><a href="#projects" class="navbar__link">Projects</a></li>
+                <li><a href="#contact" class="navbar__link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <main id="home" class="hero">
+        <section class="hero__text">
+            <h1>FULL STACK<br><span class="highlight">DEVELOPER</span></h1>
+            <!-- Añade esto justo aquí -->
+            <p class="hero__location">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                Barcelona, Spain | Available to work
+            </p>
+            <br>
+            <div class="hero__cta">
+                <a href="#contact" class="btn btn--primary">Hire me</a>
+                <a href="assets/pdf/SamuferDev_CV.pdf" class="btn btn--outline" download="CV_SamuferDev.pdf">
+                    Download CV 
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </a>
+            </div>
+        </section>
+        
+        <section class="hero__visual">
+            <div class="floating-icons">
+                <span class="icon i-nodejs">node.js</span>
+                <span class="icon i-css">css</span>
+                <span class="icon i-python">Python</span>
+                <span class="icon i-html">html</span>
+                <span class="icon i-js">JavaScript</span>
+            </div>
+            <img src="assets/img/undraw_in-the-zone_07y7.svg" alt="developer illustration" class="hero__img">
+        </section>
+    </main>
+
+    <!-- 3. ABOUT ME SECTION -->
+    <section id="about" class="about">
+    <div class="about__container">
+        <!-- Columna Izquierda: Contenido -->
+        <div class="about__content">
+            <h2 class="section-title">About <span class="highlight">me</span></h2>
+            
+            <p class="about__description">
+                Hi, I'm <strong>Samuel</strong>. My journey began at 18 and has evolved from hardware support to <strong>Full Stack Development and system administration</strong>, culminating in a professional career in technology. With training in Bolivia and Spain, I combine infrastructure with the creation of modern, simple, scalable, and secure software. <a href="#contact" class="about__link">Let's collaborate</a>
+            </p>
+
+            <!-- Contenedor de Pestañas -->
+            <div class="about__tabs-wrapper">
+                <nav class="tabs__nav">
+                    <button class="tab-btn active" onclick="openTab(event, 'experiencia')">Experience</button>
+                    <button class="tab-btn" onclick="openTab(event, 'estudios')">Education</button>
+                    <button class="tab-btn" onclick="openTab(event, 'intereses')">Interests</button>
+                    <button class="tab-btn" onclick="openTab(event, 'hobbies')">Hobbies</button>
+                </nav>
+
+                <div class="tabs__content">
+                    <!-- Tab 1: Experiencia -->
+                    <div id="experiencia" class="tab-panel active">
+                        <div class="timeline-item">
+                            <span class="date">2026 - Current</span>
+                            <strong>Proyectos Personales / Emprendimientos</strong>
+                            <p>Creacion de apps web, PWA, landing pages, mobile apps multiplataforma y agencia de desarrollo web + marketing.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="date">2024 - 2025</span>
+                            <strong>Colors Sitges Link (Prácticas DAW)</strong>
+                            <p>Rediseño web, entornos XAMPP, FTP y Google Workspace.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="date">2014 - 2015</span>
+                            <strong>Asistente IT - Bolivia</strong>
+                            <p>Soporte técnico, redes y mantenimiento de hardware.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Formación -->
+                    <div id="estudios" class="tab-panel">
+                        <div class="education-grid">
+                            <div class="edu-card">
+                                <div class="edu-icon">💻</div>
+                                <div class="edu-info">
+                                    <strong>Grado Superior DAW</strong>
+                                    <span>Inst. Joaquim Mir | 2023 - 2025</span>
+                                </div>
+                            </div>
+
+                            <div class="edu-card">
+                                <div class="edu-icon">🎓</div>
+                                <div class="edu-info">
+                                    <strong>Ingeniería Informática</strong>
+                                    <span>UPC EPSEVG | En proceso</span>
+                                </div>
+                            </div>
+
+                            <div class="edu-card">
+                                <div class="edu-icon">🛡️</div>
+                                <div class="edu-info">
+                                    <strong>Ciberseguridad & Apps</strong>
+                                    <span>Cisco & Google Skillshop | Actualidad</span>
+                                </div>
+                            </div>
+
+                            <div class="edu-card">
+                                <div class="edu-icon">🌎</div>
+                                <div class="edu-info">
+                                    <strong>Ing. Sistemas / Diseño</strong>
+                                    <span>Formación técnica en Bolivia</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Tab 3: Intereses -->
+                    <div id="intereses" class="tab-panel">
+                        <div class="interests-container">
+                            <!-- Bloque Actual -->
+                            <div class="interest-block">
+                                <h4 class="interest-title"><span class="dot pulse"></span> Enfoque Actual</h4>
+                                <div class="interest-tags">
+                                    <span>Ciberseguridad</span>
+                                    <span>App Development</span>
+                                    <!-- <span>Cloud Computing</span>
+                                    <span>SysAdmin</span> -->
+                                </div>
+                            </div>
+
+                            <!-- Bloque Futuro -->
+                            <div class="interest-block">
+                                <h4 class="interest-title"><span class="dot"></span> Próximos Retos</h4>
+                                <div class="interest-tags future">
+                                    <span>Machine Learning</span>
+                                    <span>IoT & Arduino</span>
+                                    <span>Blockchain</span>
+                                    <!-- <span>IA Generativa</span>
+                                    <span>DevSecOps</span> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Tab 4: Hobbies -->
+                    <div id="hobbies" class="tab-panel">
+                        <div class="hobbies-container">
+                            <div class="hobby-group">
+                                <strong>⚡ Energía:</strong>
+                                <div class="hobbies-grid">
+                                    <span>🏃 Running</span>
+                                    <span>⚽ Fútbol</span>
+                                    <span>💪 Calistenia</span>
+                                </div>
+                            </div>
+                            
+                            <div class="hobby-group">
+                                <strong>🧠 Mindset:</strong>
+                                <div class="hobbies-grid">
+                                    <span>📚 Lectura</span>
+                                    <span>🎸 Guitarra</span>
+                                    <span>🎮 Gaming</span>
+                                </div>
+                            </div>
+
+                            <div class="hobby-group">
+                                <strong>💻 Tech Life:</strong>
+                                <div class="hobbies-grid">
+                                    <span>👨🏻‍💻 Develop</span>
+                                    <span>🚀 Learning</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            
+        </div>
+
+        <!-- Columna Derecha: Imagen y Doodles -->
+        <div class="about__visual">
+            <div class="doodle-background">
+                <span class="doodle d1">🛡️</span>
+                <span class="doodle d2">{ }</span>
+                <span class="doodle d3">linux</span>
+                <span class="doodle d4">☕</span>
+                <span class="doodle d5">🚀</span>
+                <span class="doodle d6">UPC</span>
+            </div>
+            <img src="assets/img/undraw_feeling-proud_tdos.svg" alt="Samuel Portfolio" class="about__img">
+        </div>
+    </div>
+</section>
+
+
+    <!-- 4. SKILLS SECTION -->
+    <section id="skills" class="skills">
+        <div class="skills__container">
+            <h2 class="section-title">Technical <span class="highlight">Expertise</span></h2>
+            
+            <div class="skills__grid">
+                <!-- 1. Frontend Development -->
+                <div class="skills__card reveal">
+                    <div class="skills__icon">🎨</div>
+                    <h3 class="skills__category">Frontend</h3>
+                    
+                    <!-- Core Skills -->
+                    <div class="skills__item">
+                        <div class="skills__info"><span>JavaScript</span><span>Intermediate</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 65%;;"></div></div>
+                    </div>
+                    <div class="skills__item">
+                        <div class="skills__info"><span>React.js</span><span>Intermediate</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 65%;"></div></div>
+                    </div>
+                    <div class="skills__item">
+                        <div class="skills__info"><span>HTML / CSS / Tailwind</span><span>Intermediate</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 65%;"></div></div>
+                    </div>
+                    <div class="skills__item">
+                        <div class="skills__info"><span>WordPress / Elementor</span><span>Intermediate</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 65%;"></div></div>
+                    </div>
+
+                    <h4 class="skills__subtitle">other tools (Junior)</h4>
+                    <div class="skills__tags">
+                        <span>TypeScript</span><span>Bootstrap</span><span>Ionic</span><span>Zustand</span><span>Sass</span>
+                    </div>
+                </div>
+
+                <!-- 2. Backend Development -->
+                <div class="skills__card reveal">
+                    <div class="skills__icon">⚙️</div>
+                    <h3 class="skills__category">Backend</h3>
+                    
+                    <div class="skills__item">
+                        <div class="skills__info"><span>Node.js / Express</span><span>Intermediate</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 65%;"></div></div>
+                    </div>
+                    <div class="skills__item">
+                        <div class="skills__info"><span>Python</span><span>Intermediate</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 65%;"></div></div>
+                    </div>
+                    <div class="skills__item">
+                        <div class="skills__info"><span>MVC architecture</span><span>Intermediate</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 65%;"></div></div>
+                    </div>
+
+                    <h4 class="skills__subtitle">other tools (Junior)</h4>
+                    <div class="skills__tags">
+                        <span>Go / Gin</span><span>PHP / Laravel</span><span>Postman</span><span>Flask</span><span>API-Rest</span><span>XML / Json</span><span>websockets</span>
+                    </div>
+                </div>
+
+                <!-- 3. DevOps & Data -->
+                <div class="skills__card reveal">
+                    <div class="skills__icon">🚀</div>
+                    <h3 class="skills__category">DevOps & Data</h3>
+                    
+                    <div class="skills__item">
+                        <div class="skills__info"><span>Git / GitHub / Version Control</span><span>Intermediate</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 65%;"></div></div>
+                    </div>
+                    <div class="skills__item">
+                        <div class="skills__info"><span>MongoDB / SQL</span><span>Intermediate</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 65%;"></div></div>
+                    </div>
+                    <div class="skills__item">
+                        <div class="skills__info"><span>IONOS</span><span>Intermediate</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 55%;"></div></div>
+                    </div>
+
+                    <h4 class="skills__subtitle">other tools (Junior)</h4>
+                    <div class="skills__tags">
+                        <span>GitLab</span><span>Vercel</span><span>Render</span><span>Firebase</span><span>Supabase</span><span>PostgreSQL</span><span>SQLite</span>
+                    </div>
+                </div>
+
+                <!-- 4. Security Engineering -->
+                <div class="skills__card reveal">
+                    <div class="skills__icon">🛡️</div>
+                    <h3 class="skills__category">Security</h3>
+                    
+                    <div class="skills__item">
+                        <div class="skills__info"><span>Auth (JWT / OAuth 2.0)</span><span>Intermediate</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 60%;"></div></div>
+                    </div>
+                    <div class="skills__item">
+                        <div class="skills__info"><span>Web Sec (XSS / CSRF)</span><span>Intermediate</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 60%;"></div></div>
+                    </div>
+
+                    <h4 class="skills__subtitle">other tools (Junior)</h4>
+                    <div class="skills__tags">
+                        <span>Bcrypt</span><span>Helmet.js</span><span>CORS Policy</span><span>OWASP Basics</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Final: Soft Skills & Environment -->
+                <div class="skills__card reveal">
+                    <div class="skills__icon">🛠️</div>
+                    <h3 class="skills__category">Environment & Tools</h3>
+
+                    <div class="skills__item">
+                        <div class="skills__info"><span>OS: Windows / Linux (Ubuntu)</span><span>Intermediate</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 75%;"></div></div>
+                    </div>
+                    <div class="skills__item">
+                        <div class="skills__info"><span>AI-Assisted Development</span><span>Advanced</span></div>
+                        <div class="skills__bar"><div class="skills__fill" style="width: 85%;"></div></div>
+                    </div>
+
+                    <h4 class="skills__subtitle">Productivity & Design</h4>
+                    <div class="skills__tags">
+                        <span>Notion</span><span>Trello</span><span>Canva</span><span>Discord</span>
+                        <span>Google Workspace</span><span>Documentation</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 5. PROJECTS SECTION -->
+    <section id="projects" class="about">
+        <div class="about__container" style="flex-direction: column; align-items: center;">
+            <h2 class="section-title">My Recent <span class="highlight">Works</span></h2>
+    
+            <div class="filter-group reveal">
+                <button class="filter-btn active" data-filter="all">Favorites</button>
+                <button class="filter-btn" data-filter="web">App web / CMS</button>
+                <button class="filter-btn" data-filter="mobile">PWA / Mobile</button>
+                <button class="filter-btn" data-filter="security">Security Focus</button>
+                 <a href="https://github.com/Samufer" class="btn-github" target="_blank" rel="noopener noreferrer">
+            
+                    <svg width="24" height="24" fill="currentColor" class="icon-github" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.42.36.8 1.08.8 2.18 0 1.57-.02 2.83-.02 3.22 0 .31.21.68.8.56A10.99 10.99 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5"/></svg>
+            
+                    See more on GitHub
+                </a>
+            </div>
+    
+            <div class="projects-grid">
+                <!-- 1. FlightChat (Web + PWA + Security) -->
+                <article class="project-card mobile reveal featured">
+                    <div class="project-card__image">
+                        <!-- Contenedor de etiquetas de origen (Top-Right) -->
+                        <div class="project-card__type-wrapper">
+                            <span class="badge-type badge-type--personal">Personal Project</span>
+                            <span class="badge-type badge-type--edu">Training / Lab</span>
+                        </div>
+                        <img src="assets/img/Logo_FlightChat.webp" alt="FlightChat App">
+                        <div class="project-card__badges">
+                            <span class="badge badge--security">CSRF & JWT</span>
+                            <span class="badge">Socket.io</span>
+                            <span class="badge">Node.js</span>
+                            <span class="badge">Ionic</span>
+                        </div>
+                    </div>
+                    <div class="project-card__content">
+                         <!-- Nueva Barra de Stats -->
+                        <div class="project-card__stats">
+                            <span class="stat-difficulty stat-difficulty--advanced">Advanced</span>
+                            <div class="stat-progress">
+                                <div class="stat-progress__bar" style="--progress: 95%;"></div>
+                                <span class="stat-progress__label">95% Built</span>
+                            </div>
+                        </div>
+                        <h3>FlightChat PWA</h3>
+                        <p>Sistema de gestión de incidencias para catering aéreo. Sustituye procesos manuales por una
+                            comunicación en tiempo real con arquitectura MVC.</p>
+                        <div class="project-card__links">
+                            <a href="#" class="about__link">GitHub</a>
+                            <a href="#" class="about__link">Render Demo</a>
+                        </div>
+                    </div>
+                </article>
+    
+                <!-- 2. Setup-economic (Mobile + Security) -->
+                <article class="project-card mobile reveal featured">
+                    <div class="project-card__image">
+                         <div class="project-card__type-wrapper">
+                            <span class="badge-type badge-type--personal">Personal Project</span>
+                        </div>
+                        <img src="assets/img/LOGO_setup_economic.webp" alt="Setup Economic">
+                        <div class="project-card__badges">
+                            <span class="badge badge--security">Go & MongoDB</span>
+                            <span class="badge">Cifrado Cookies</span>
+                            <span class="badge">IA Analysis</span>
+                        </div>
+                    </div>
+                    <div class="project-card__content">
+                         <!-- Nueva Barra de Stats -->
+                        <div class="project-card__stats">
+                            <span class="stat-difficulty stat-difficulty--advanced">Advanced</span>
+                            <div class="stat-progress">
+                                <div class="stat-progress__bar" style="--progress: 65%;"></div>
+                                <span class="stat-progress__label">65% Built</span>
+                            </div>
+                        </div>
+                        <h3>Setup-Economic PWA</h3>
+                        <p>Banca digital personal con análisis de IA y estadísticas financieras. Backend robusto
+                            desarrollado en Go con enfoque en seguridad de datos.</p>
+                        <div class="project-card__links">
+                            <a href="#" class="about__link">Backend Code</a>
+                        </div>
+                    </div>
+                </article>
+    
+                <!-- 3. StudioDigitalSGA (Web) -->
+                <article class="project-card web reveal featured">
+                    <div class="project-card__image">
+                        <div class="project-card__type-wrapper">
+                            <span class="badge-type badge-type--work">Client / Business</span>
+                        </div>
+                        <img src="assets/img/D I I T A L.webp" alt="StudioDigitalSGA">
+                        <div class="project-card__badges">
+                            <span class="badge">WordPress</span>
+                            <span class="badge">Elementor</span>
+                            <span class="badge">IONOS</span>
+                        </div>
+                    </div>
+                    <div class="project-card__content">
+                        <div class="project-card__stats">
+                            <span class="stat-difficulty stat-difficulty--advanced">Advanced</span>
+                            <div class="stat-progress">
+                                <div class="stat-progress__bar" style="--progress: 65%;"></div>
+                                <span class="stat-progress__label">65% Built</span>
+                            </div>
+                        </div>
+                        <h3>StudioDigitalSGA</h3>
+                        <p>Landing page empresarial para agencia de marketing y desarrollo. Optimización de carga mediante
+                            CDN y SEO básico.</p>
+                        <div class="project-card__links">
+                            <a href="#" class="about__link">Live Site</a>
+                        </div>
+                    </div>
+                </article>
+    
+                <!-- 4. Bootcamp Midu App (Web) -->
+                <article class="project-card web reveal">
+                    <div class="project-card__image">
+                        <div class="project-card__type-wrapper">
+                            <span class="badge-type badge-type--edu">Training / Lab</span>
+                        </div>
+                        <img src="assets/img/logo_bootcamp_midu.webp" alt="Job Search App">
+                        <div class="project-card__badges">
+                            <span class="badge">React</span>
+                            <span class="badge">TypeScript</span>
+                            <span class="badge">Zustand</span>
+                        </div>
+                    </div>
+                    <div class="project-card__content">
+                        <div class="project-card__stats">
+                            <span class="stat-difficulty stat-difficulty--advanced">Advanced</span>
+                            <div class="stat-progress">
+                                <div class="stat-progress__bar" style="--progress: 55%;"></div>
+                                <span class="stat-progress__label">55% Built</span>
+                            </div>
+                        </div>
+                        <h3>DevJob Search</h3>
+                        <p>Clon funcional de Infojobs enfocado en aprendizaje de SPA, Hooks personalizados y gestión de
+                            estados complejos con Zustand.</p>
+                        <div class="project-card__links">
+                            <a href="#" class="about__link">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+    
+                <!-- 5. Flask Task Manager (Web) -->
+                <article class="project-card web reveal">
+                    <div class="project-card__image">
+                         <div class="project-card__type-wrapper">
+                            <span class="badge-type badge-type--personal">Personal Project</span>
+                        </div>
+                        <img src="assets/img/Logo_task_manager.webp" alt="Task Manager">
+                        <div class="project-card__badges">
+                            <span class="badge">Python</span>
+                            <span class="badge">Flask</span>
+                            <span class="badge">JSON DB</span>
+                        </div>
+                    </div>
+                    <div class="project-card__content">
+                        <div class="project-card__stats">
+                            <span class="stat-difficulty stat-difficulty--basic">Basic</span>
+                            <div class="stat-progress">
+                                <div class="stat-progress__bar" style="--progress: 100%;"></div>
+                                <span class="stat-progress__label">100% Built</span>
+                            </div>
+                        </div>
+                        <h3>Flask Tasks</h3>
+                        <p>Aplicación de gestión de tareas con CRUD completo, desarrollada para dominar la integración de
+                            Python con entornos web dinámicos.</p>
+                        <div class="project-card__links">
+                            <a href="#" class="about__link">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+    
+                <!-- Mensaje de "No hay más proyectos" -->
+                <div id="no-projects-msg" class="no-projects" style="display: none;">
+                    <p>🚀 Currently exploring new technologies for future projects in this category...</p>
+                </div>
+            </div>
+            <!-- <div class="projects__more">
+                <p class="projects__more-text">¿Want to see more projects?</p>
+            
+                <a href="https://github.com/Samufer" class="btn-github" target="_blank" rel="noopener noreferrer">
+            
+                    <svg width="24" height="24" fill="currentColor" class="icon-github" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.42.36.8 1.08.8 2.18 0 1.57-.02 2.83-.02 3.22 0 .31.21.68.8.56A10.99 10.99 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5"/></svg>
+            
+                    See more on GitHub
+                </a>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- 6. SECCIÓN DE CIERRE / CONTACTO -->
+    <footer id="contact" class="footer reveal">
+        <div class="footer__container">
+            <h2 class="section-title">¿Ready for the next one <span class="highlight">level?</span></h2>
+            <p class="footer__description">
+                I am looking for opportunities where I can contribute my experience in <strong>Full Stack Development</strong> 
+                and my focus on creativity and <strong>Security</strong>. If you have a project in mind or want to hire me, don't hesitate to contact us.
+            <div class="footer__actions">
+                <!-- Email con doble funcionalidad: click para enviar / botón para copiar -->
+                <div class="copy-email">
+                    <a href="mailto:tu.email@ejemplo.com" id="email-text" title="Enviar correo">fernandezSamuel0107@gmail.com</a>
+                    <button class="btn btn--copy" onclick="copyEmail()" aria-label="Copiar email">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span class="tooltip-text">Copy</span>
+                    </button>
+                </div>
+                
+                <a href="https://linkedin.com/in/samufer-dev" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    Let's Connect
+                </a>
+            </div>
+
+            <div class="footer__bottom">
+                <div class="footer__socials">
+                    <a href="https://github.com/samufer-dev" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    </a>
+                    <a href="#" class="social-link" title="Twitter/X">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" title="Discord">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><path d="M9 7c-3 0-4 3-4 5.5 0 3 2 4.5 4 4.5 1.5 0 2.5-.5 3-1V7z"></path><path d="M15 7c3 0 4 3 4 5.5 0 3-2 4.5-4 4.5-1.5 0-2.5-.5-3-1V7z"></path></svg>
+                    </a>
+                    <!-- <a href="#" class="social-link" title="LinkedIn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>                  
+                    </a> -->
+                </div>
+                <p class="footer__legal">
+                    © 2026 SamDev | <span class="highlight">Privacy by Design</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- Vinculación del archivo JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

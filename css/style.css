@@ -1,0 +1,1497 @@
+/* ==========================================================================
+   1. VARIABLES Y RESET
+   ========================================================================== */
+:root {
+    --bg-color: #1a1f24;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --accent-color: #00c2c2;
+    --btn-hover: #00e0e0;
+    --max-width: 1400px;
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. COMPONENTES REUTILIZABLES (Botones, Títulos)
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.8rem 2.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: transform 0.2s, background var(--transition);
+    cursor: pointer;
+}
+
+.btn:active { transform: scale(0.95); }
+
+.btn--primary {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    border: none;
+}
+
+.btn--primary:hover { background-color: var(--btn-hover); }
+
+.btn--outline {
+    border: 1px solid #3d444d;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.btn--outline:hover { background: rgba(255, 255, 255, 0.1); }
+
+.section-title {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 900;
+    margin-bottom: 2rem;
+    letter-spacing: -1px;
+}
+
+.highlight { color: var(--accent-color); }
+
+/* ==========================================================================
+   3. NAVEGACIÓN
+   ========================================================================== */
+.navbar {
+    position: fixed; /* Lo hace pegajoso */
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%; /* Reducimos un poco el padding inicial */
+    max-width: 100%; /* Para que ocupe todo el ancho */
+    margin: 0; 
+    z-index: 2000; /* Por encima de todo */
+    transition: all 0.4s ease; /* Transición suave para el cambio de color */
+    background-color: transparent; /* Empieza transparente */
+    
+}
+
+/* Esta clase se añadirá con JavaScript al hacer scroll */
+.navbar--scrolled {
+    padding: 1rem 5%; /* Se hace más delgada al bajar */
+    background-color: rgba(26, 31, 36, 0.95); /* Fondo sólido con ligera transparencia */
+    backdrop-filter: blur(10px); /* Efecto cristal esmerilado */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-bottom: 10px solid rgba(0, 194, 194, 0.1);
+}
+
+.navbar__logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+
+
+/* Contenedor específico del Nav */
+.navbar__socials {
+    display: flex;
+    gap: 0.8rem;
+    /* margin-left: auto; Empuja los iconos a la derecha, antes del botón hamburguesa */
+    margin-right: 1rem;
+}
+
+/* Ajuste específico para que los iconos no se vean gigantes en el Nav */
+.navbar__socials .social-link {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px; /* Un poco menos redondeado para el Nav */
+}
+
+
+
+.navbar__links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    /* border-bottom: 1px solid var(--accent-color); */
+}
+
+.navbar__link {
+    
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 16px; /* Espacio para el fondo */
+    border-radius: 15px 15px 0 0; /* Forma de píldora */
+    /* Añadimos background a la transición para que el cambio de color sea suave */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+    /* Importante: Evita que el navegador calcule grosores distintos */
+    white-space: nowrap; 
+}
+
+/* Hover suave antes de estar activo */
+.navbar__link:hover { 
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* CLASE ACTIVA (Fondo resaltado) */
+.navbar__link.active {
+    color: #0b1120 !important; /* Color oscuro para contraste con el cian */
+    background-color: var(--accent-color);
+    /* EL CAMBIO CLAVE: Quitamos font-weight 700 y usamos shadow */
+    font-weight: 500; 
+    text-shadow: 0 0 0 #0b1120, -0.5px 0 0 #0b1120; /* Simula negrita hacia los lados */
+    box-shadow: 0 4px 15px rgba(0, 194, 194, 0.3);
+}
+
+
+
+/* --- Botón Hamburguesa (Oculto por defecto) --- */
+.navbar__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1001; /* AUMENTAR ESTO: Debe ser mayor que el del nav */
+    position: relative; /* IMPORTANTE: Para que el z-index funcione */
+}
+
+.navbar__toggle .bar {
+    
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-primary);
+    transition: var(--transition);
+}
+
+/* ==========================================================================
+   4. HERO SECTION
+   ========================================================================== */
+.hero {
+    padding-top: 100px; /* Ajusta este valor según la altura de tu navbar */   
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: calc(100vh - 0px); /* Asegura que el hero ocupe toda la pantalla menos el navbar */
+    padding: 0 8%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    margin-bottom: -105px; /* Negativo para que el siguiente bloque suba un poco debajo del hero, ajusta según tu diseño */
+}
+
+.hero__text h1 {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 2.5rem;
+    letter-spacing: -2px;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.hero__cta {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out 0.4s forwards;
+}
+
+.hero__visual {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+    opacity: 0;
+    animation: fadeInRight 1s ease-out 0.6s forwards;
+}
+
+.hero__img {
+    max-width: 60%;
+    height: auto;
+    
+    filter: drop-shadow(0 20px 50px rgba(0, 194, 194, 0.15));
+    animation: float 4s ease-in-out infinite 1.6s;
+}
+
+/* Iconos Flotantes */
+.floating-icons .icon {
+    position: absolute;
+    
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: rgba(0, 194, 194, 0.6);
+    font-size: 0.9rem;
+    padding: 5px 10px;
+    border: 1px dashed rgba(0, 194, 194, 0.3);
+    border-radius: 10px;
+    
+    animation: drift 5s ease-in-out infinite;
+}
+
+.i-nodejs { top: 10%; left: 20%; animation-delay: 0s; }
+.i-css    { bottom: 90%; right: 15%; animation-delay: 1s; }
+.i-python { bottom: 30%; right: -17%; animation-delay: 2s; }
+.i-html   { top: 7%; right: 42%; animation-delay: 0.5s; }
+.i-js     { bottom: 30%; left: 17%; animation-delay: 1.5s; }
+
+/* ==========================================================================
+   5. ABOUT SECTION - CORREGIDO
+   ========================================================================== */
+.about {
+    padding: 80px 8%; /* Ajusta el padding para que no quede tan pegado al navbar de la 1ra imagen */
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.about__container {
+    display: flex;
+    align-items: flex-start; /* Cambio a flex-start para evitar saltos de altura */
+    gap: 20px; /* Espacio entre columnas */
+}
+
+/* Columna de Texto */
+.about__content { 
+    flex: 1.2; /* Le damos un poco más de peso al texto */
+}
+
+.about__description {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    /* Eliminamos max-width fijo para que respete el flex del contenedor */
+}
+
+/* Contenedor de Pestañas Mejorado */
+.about__tabs {
+    margin: 2rem 0; /* Separación equilibrada arriba y abajo */
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(0, 194, 194, 0.15);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about__tabs:hover {
+    box-shadow: 0 10px 40px rgba(0, 194, 194, 0.1);
+}
+
+.tabs__nav {
+    display: flex;
+    /* background: rgba(0, 0, 0, 0.3); */
+    padding: 8px;
+    gap: 8px;
+    /* border-bottom: 1px solid rgba(0, 194, 194, 0.1); */
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px 5px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 8px;
+}
+
+.tab-btn.active {
+    background: var(--accent-color);
+    color: #0b1120; /* Color oscuro para contraste con el cian */
+    box-shadow: 0 4px 15px rgba(0, 194, 194, 0.3);
+}
+
+/* Contenido de Pestañas con Altura Mínima para Simetría */
+.tabs__content {
+    padding: 25px;
+    min-height: 245px; /* Evita que la imagen de la derecha "baile" */
+    position: relative;
+}
+
+.tab-panel {
+    display: none;
+    animation: slideInRight 0.5s ease forwards;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Estilos de información interna */
+.timeline-item {
+    margin-bottom: 20px;
+    border-left: 2px solid var(--accent-color);
+    padding-left: 15px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    background: var(--accent-color);
+    border-radius: 50%;
+}
+
+.timeline-item .date {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--accent-color);
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+/* Contenedor de Formación */
+.education-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.edu-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(0, 194, 194, 0.05);
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 194, 194, 0.1);
+    transition: all 0.3s ease;
+    /* Animación inicial */
+    opacity: 0;
+    transform: scale(0.9);
+    animation: cardPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.edu-card:hover {
+    background: rgba(0, 194, 194, 0.1);
+    border-color: var(--accent-color);
+    transform: translateX(5px); /* Se mueve un poco a la derecha al pasar el mouse */
+}
+
+.edu-icon {
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 5px var(--accent-color));
+}
+
+.edu-info strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.edu-info span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Animación de "Brote" (Pop) */
+@keyframes cardPop {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Retraso secuencial: Cada tarjeta sale un poco después que la anterior */
+.edu-card:nth-child(1) { animation-delay: 0.1s; }
+.edu-card:nth-child(2) { animation-delay: 0.2s; }
+.edu-card:nth-child(3) { animation-delay: 0.3s; }
+.edu-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Ajuste Responsive */
+@media (max-width: 768px) {
+    .edu-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+}
+
+
+.interests-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.interest-block {
+    opacity: 0;
+    animation: fadeInLight 0.6s ease forwards;
+}
+
+.interest-block:nth-child(2) { animation-delay: 0.2s; }
+
+.interest-title {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* El punto que indica "Activo" */
+.dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-color);
+    border-radius: 50%;
+}
+
+.dot.pulse {
+    box-shadow: 0 0 0 rgba(0, 194, 194, 0.4);
+    animation: pulse-dot 2s infinite;
+}
+
+.interest-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.interest-tags span {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    padding-left: 15px;
+    border-left: 1px solid rgba(0, 194, 194, 0.2);
+    transition: all 0.3s ease;
+}
+
+.interest-tags span:hover {
+    color: var(--accent-color);
+    border-left-color: var(--accent-color);
+    padding-left: 20px;
+}
+
+/* Animaciones */
+@keyframes fadeInLight {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-dot {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 194, 194, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 194, 194, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 194, 194, 0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .interests-container { grid-template-columns: 1fr; gap: 20px; }
+}
+
+
+.hobbies-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Espacio entre grupos */
+}
+
+.hobby-group strong {
+    display: block;
+    color: var(--accent-color);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.hobbies-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hobbies-grid span {
+    background: rgba(0, 194, 194, 0.1);
+    border: 1px solid rgba(0, 194, 194, 0.2);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el ratón por cada hobby */
+.hobbies-grid span:hover {
+    background: var(--accent-color);
+    color: #0b1120;
+    transform: translateY(-3px);
+}
+
+
+/* 1. Columna Visual: Sticky corregido para que te siga suavemente */
+.about__visual {
+    flex: 0.8;
+    position: sticky;
+    top: 120px; /* Se queda a 120px del tope de la pantalla al bajar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 450px;
+    z-index: 10;
+}
+
+/* 2. La Imagen: Aquí está la "respiración" (tech-pulse) */
+.about__img {
+    max-width: 85%;
+    height: auto;
+    filter: drop-shadow(0 0 20px rgba(0, 194, 194, 0.2));
+    z-index: 2;
+    /* Aplicamos la animación de respiración */
+    animation: tech-pulse 5s infinite ease-in-out;
+    transition: filter 0.5s ease;
+}
+
+/* 3. Animación de Respiración: Escala y Brillo */
+@keyframes tech-pulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 20px rgba(0, 194, 194, 0.2));
+    }
+    50% {
+        transform: scale(1.04); /* Crece un 4% para que se note la respiración */
+        filter: drop-shadow(0 0 40px rgba(0, 194, 194, 0.5));
+    }
+}
+
+/* 4. Doodles: Posiciones estratégicas alrededor de la imagen */
+.doodle {
+    position: absolute;
+    color: rgba(0, 194, 194, 0.45);
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+    /* Animación de flotación independiente */
+    animation: float-doodle 7s infinite ease-in-out;
+}
+
+/* Coordenadas para que rodeen la imagen sin taparla */
+.d1 { top: 5%; left: 5%; font-size: 2.2rem; }       /* 🛡️ */
+.d2 { top: 15%; right: -5%; font-size: 1.1rem; }    /* std::cout */
+.d3 { top: 50%; left: -10%; font-size: 0.9rem; }    /* linux_server */
+.d4 { bottom: 10%; left: 0%; font-size: 2rem; }     /* ☕ */
+.d5 { top: 40%; right: -15%; font-size: 1.4rem; }   /* 🚀 */
+.d6 { bottom: 5%; right: 5%; font-size: 2.3rem; opacity: 0.2; } /* UPC */
+
+/* 5. Animación de flotación de los Doodles */
+@keyframes float-doodle {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(15px, -20px) rotate(8deg); }
+}
+
+/* Retrasos para que el movimiento sea orgánico */
+.d1 { animation-delay: 0s; }
+.d2 { animation-delay: 2s; }
+.d3 { animation-delay: 4s; }
+.d4 { animation-delay: 1s; }
+.d5 { animation-delay: 3s; }
+.d6 { animation-delay: 5s; }
+
+/* 6. Efecto Hover en la imagen */
+.about__img:hover {
+    filter: drop-shadow(0 0 50px rgba(0, 194, 194, 0.7)) contrast(1.1);
+    cursor: pointer;
+}
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .about__container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .about__visual {
+        order: -1; /* La imagen arriba en móviles */
+        position: static;
+        margin-bottom: 40px;
+    }
+    .tabs__nav {
+        flex-wrap: wrap;
+    }
+    .timeline-item {
+        text-align: left;
+    }
+    .hobbies-grid {
+        justify-content: center; /* Centra los botones (hobbies) */
+    }
+    .skills__container .section-title{
+        text-align: center;
+    }
+}
+
+.about__link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 2px solid var(--accent-color);
+    transition: all 0.3s ease;
+}
+
+.about__link:hover {
+    color: var(--accent-color);
+    padding-left: 10px;
+}
+
+
+/* ==========================================================================
+   6. ANIMACIONES
+   ========================================================================== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(10px, -15px) rotate(5deg); }
+}
+
+/* ==========================================================================
+   7. MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 992px) {
+    /* Navbar móvil */
+    .navbar__toggle {
+        display: flex; /* Muestra el botón hamburguesa */
+    }
+
+    .navbar__nav {
+        position: fixed;
+        top: 0;
+        right: -100%; 
+        width: 80%;
+        height: 100vh;
+        background-color: var(--bg-color);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        z-index: 1000; /* Menor que el botón toggle */
+        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    }
+    
+
+    .navbar__nav--active {
+        right: 0; /* Entra a pantalla */
+    }
+
+    .navbar__links {
+        flex-direction: column;
+        gap: 3rem;
+    }
+
+    /* Animación del botón hamburguesa a X */
+    .navbar__toggle--active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .navbar__toggle--active .bar:nth-child(2) {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    .navbar__toggle--active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .hero, .about__container {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 4.5rem; /* Ajusta el padding para que no quede tan pegado al navbar de la 1ra imagen */
+    }
+    /* .about__container {
+        flex-direction: column;
+    } */
+
+    .hero__visual, .about__visual {
+        justify-content: center;
+        
+        margin-bottom: 1rem;
+    }
+
+    .hero__cta { justify-content: center; }
+    
+    .about__description { margin: 0 auto 1.5rem auto; }
+}
+
+@media (max-width: 768px) {
+    .floating-icons { display: none; }
+}
+
+/* ==========================================================================
+   8. SKILLS SECTION
+   ========================================================================== */
+.skills {
+    padding: 80px 8%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.skills__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.skills__card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2.5rem 1.8rem;
+    border-radius: 24px;
+    transition: all var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.skills__card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-color);
+    background: rgba(0, 194, 194, 0.03);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.skills__icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.skills__category {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+/* Estilos para los Items con barra */
+.skills__item {
+    margin-bottom: 1.5rem;
+}
+
+.skills__info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.skills__info span:last-child {
+    color: var(--accent-color);
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+}
+
+.skills__bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skills__fill {
+    height: 100%;
+    background: var(--accent-color);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 194, 194, 0.3);
+}
+
+/* Estilos para los Tags (Skills secundarias) */
+.skills__subtitle {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-color);
+    margin: 1.5rem 0 0.8rem;
+    opacity: 0.8;
+    margin-top: auto; /* Empuja el toolbox al final de la card */
+}
+.skills__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0.5rem; /* Empuja el toolbox al final de la card */
+}
+
+.skills__tags span {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: 0.3s;
+}
+
+.skills__tags span:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+    .skills__grid { grid-template-columns: 1fr; }
+    .skills { padding: 60px 5%; }
+}
+
+
+/* ==========================================================================
+   9. PROJECTS SECTION (OPTIMIZADA)
+   ========================================================================== */
+/* ==========================================================================
+   SECCIÓN PROYECTOS (Corrección de Hover y Filtrado)
+   ========================================================================== */
+
+/* 1. Contenedores y Filtros */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.filter-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.filter-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    padding: 0.6rem 1.8rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all var(--transition);
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.filter-btn.active {
+    background: var(--accent-color);
+    color: var(--bg-color);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 20px rgba(0, 194, 194, 0.3);
+}
+
+/* 2. Tarjeta de Proyecto (Bloque Principal) */
+.project-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    
+    /* CAMBIO CLAVE: Forzamos a que todas midan lo mismo en la misma fila */
+    display: flex;
+    flex-direction: column;
+    height: 100%; 
+
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                background 0.4s ease, 
+                border-color 0.4s ease, 
+                box-shadow 0.4s ease;
+}
+
+.project-card:hover { 
+    transform: translateY(-12px) scale(1.02) !important; /* El scale ayuda a que se sienta que sobresale */
+    border-color: var(--accent-color);
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    z-index: 10;
+}
+
+/* 3. Imagen y Badges */
+.project-card__image { 
+    position: relative; 
+    height: 240px; 
+    background: #14181c; 
+    overflow: hidden;
+}
+
+.project-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.project-card:hover .project-card__image img {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+.project-card__badges {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    z-index: 2;
+}
+
+.badge {
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--text-primary);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.badge--security {
+    background: rgba(0, 194, 194, 0.625);
+    color: var(--text-primary);
+    border-color: var(--accent-color);
+}
+
+/* 4. Contenido y Enlaces */
+.project-card__content { 
+    padding: 2rem; 
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.2));
+    
+    /* CAMBIO CLAVE: Este contenedor ahora gestiona el espacio interno */
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; 
+    
+}
+
+.project-card__content h3 { 
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem; 
+    letter-spacing: -0.5px;
+    flex-shrink: 0; /* Evita que el título se deforme */
+}
+
+.project-card__content p { 
+    color: var(--text-secondary); 
+    font-size: 0.95rem; 
+    line-height: 1.6;
+    margin-bottom: 2rem; 
+     /* EL TRUCO MAESTRO: */
+    flex-grow: 1; /* Este párrafo se estira para empujar los links al fondo */
+}
+
+.project-card__links {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: auto; /* Refuerza que los botones siempre estén abajo */
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05); /* Línea decorativa opcional */
+}
+
+.project-card__links .about__link {
+    font-size: 0.9rem;
+    padding-bottom: 2px;
+}
+
+/* 5. Lógica de Filtrado y Mensajes */
+.project-card.hide {
+    display: none !important;
+}
+
+.project-card.show {
+    display: flex !important;
+    /* IMPORTANTE: Quitamos el transform fijo de aquí para que no bloquee el hover */
+    opacity: 1 !important;
+    animation: fadeInScale 0.5s ease-out;
+}
+
+.no-projects {
+    grid-column: 1 / -1;
+    padding: 4rem;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 24px;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* 6. Animaciones de Filtrado (Sin 'forwards' para no bloquear el hover) */
+@keyframes fadeInScale {
+    0% { 
+        opacity: 0; 
+        transform: scale(0.9) translateY(20px); 
+    }
+    100% { 
+        opacity: 1; 
+        transform: scale(1) translateY(0); 
+    }
+}
+
+/* --- Contenedor de Etiquetas Superiores --- */
+.project-card__type-wrapper {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    flex-direction: column; /* Una debajo de otra si hay varias */
+    align-items: flex-start;
+    gap: 6px;
+    z-index: 10;
+}
+
+/* --- Estilo Base de la Etiqueta (System Style) --- */
+.badge-type {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.badge-type::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-secondary);
+}
+
+/* --- Colores Profesionales Desaturados --- */
+
+/* Personal / R&D (Cian) */
+.badge-type--personal {
+    color: var(--accent-color);
+    border-color: rgba(0, 194, 194, 0.3);
+}
+.badge-type--personal::before { background: var(--accent-color); }
+
+/* Security / Audit (Rojo/Naranja suave) */
+.badge-type--security {
+    color: #f87171; 
+    border-color: rgba(248, 113, 113, 0.3);
+}
+.badge-type--security::before { background: #f87171; }
+
+/* Business / Work (Verde Esmeralda) */
+.badge-type--work {
+    color: #4ade80; 
+    border-color: rgba(74, 222, 128, 0.3);
+}
+.badge-type--work::before { background: #4ade80; }
+
+/* Education / Training (Violeta) */
+.badge-type--edu {
+    color: #818cf8;
+    border-color: rgba(129, 140, 248, 0.3);
+}
+.badge-type--edu::before { background: #818cf8; }
+
+/* --- REFUERZO: Hover de la Card (Para que no se rompa al filtrar) --- */
+.project-card {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                box-shadow 0.4s ease;
+}
+.project-card:hover {
+    transform: translateY(-12px) scale(1.02) !important;
+    z-index: 20;
+}
+
+
+/* --- Barra de Estadísticas del Proyecto --- */
+.project-card__stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Niveles de Dificultad */
+.stat-difficulty {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.stat-difficulty--basic { color: #94a3b8; }      /* Gris */
+.stat-difficulty--intermediate { color: #fbbf24; } /* Ámbar */
+.stat-difficulty--advanced { color: #f87171; }    /* Rojo suave (Cyber focus) */
+
+/* Barra de Progreso */
+.stat-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-grow: 1; /* Permite que el contenedor de la barra use el espacio sobrante */
+    justify-content: flex-end;
+}
+
+.stat-progress__bar {
+    /* CAMBIO CLAVE: Usamos un ancho flexible con un máximo */
+    width: 100%; 
+    height: 6px;           /* Un poco más gruesa para que se aprecie mejor en móvil */
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    margin: 0 0 0 0.5rem;
+}
+
+/* El relleno sigue leyendo tu variable --progress */
+.stat-progress__bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: var(--accent-color);
+    width: var(--progress, 0%); /* Lee el valor de tu style="--progress: XX%" */
+    border-radius: 10px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-progress__label {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    font-family: 'Courier New', monospace;
+     white-space: nowrap; /* Evita que el texto se rompa en dos líneas */
+    min-width: 35px;
+    text-align: right;
+}
+
+/* Boton ver mas en github */
+.projects__more {
+    text-align: center;
+    margin-top: 0.5rem;
+    padding: 2rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.projects__more-text {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+.btn-github {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.5rem 2rem;
+    background: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    border-radius: 50px;
+    font-weight: 700;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-decoration: none;
+}
+
+.btn-github:hover {
+    background: var(--accent-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 30px rgba(0, 194, 194, 0.4);
+    transform: translateY(-5px);
+}
+
+.icon-github {
+    transition: transform 0.6s ease;
+}
+
+.btn-github:hover .icon-github {
+    transform: rotate(360deg);
+}
+
+
+/* ==========================================================================
+   9.1. LOADER SYSTEM
+   ========================================================================== */
+.loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.loader {
+    text-align: center;
+}
+
+.loader__circle {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(0, 194, 194, 0.1);
+    border-top: 3px solid var(--accent-color);
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    animation: spin 1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.loader__text {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+}
+
+.loader--hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   10. FOOTER / CONTACT SECTION (OPTIMIZADO)
+   ========================================================================== */
+.footer { 
+    padding: 60px 8% 60px; 
+    text-align: center; 
+    border-top: 1px solid rgba(255,255,255,0.05);
+    background: linear-gradient(to bottom, var(--bg-color), #14181c); 
+}
+
+.footer__description {
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0 auto 3rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* Contenedor de acciones principales */
+.footer__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem; /* Aumentado para mejor respiro */
+    margin-bottom: 4rem;
+}
+
+/* Widget de Email: Enlace + Botón de Copia */
+.copy-email {
+    background: rgba(255,255,255,0.03);
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 6px 6px 6px 25px;
+    border-radius: 50px;
+    border: 1px dashed rgba(0, 194, 194, 0.3);
+    transition: var(--transition);
+}
+
+.copy-email:hover {
+    border-style: solid;
+    background: rgba(0, 194, 194, 0.05);
+    border-color: var(--accent-color);
+}
+
+#email-text {
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    
+}
+
+#email-text:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+/* Botón de copia interno */
+.btn--copy {
+    background: var(--accent-color);
+    color: #1a1f24; /* Color oscuro para contraste con el cyan/verde */
+    border: none;
+    padding: 8px 18px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.btn--copy:hover {
+    background: var(--btn-hover);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 194, 194, 0.4);
+}
+
+.btn--copy svg {
+    flex-shrink: 0;
+}
+
+/* Parte baja del footer */
+.footer__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 3rem;
+}
+
+.footer__socials {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Estilo de Iconos Sociales */
+.social-link {
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.03);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.social-link:hover {
+    color: var(--accent-color);
+    background: rgba(0, 194, 194, 0.1);
+    border-color: var(--accent-color);
+    transform: translateY(-5px);
+}
+
+.footer__legal {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    opacity: 0.6;
+    letter-spacing: 1px;
+}
+
+/* --- Animación Reveal --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.reveal--active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .footer {
+        padding: 80px 5% 40px;
+    }
+
+    .footer__actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .copy-email {
+        padding: 20px 15px; /* Más espacio vertical, menos horizontal */
+        flex-direction: column;
+        gap: 15px;
+        border-radius: 20px;
+        width: 100%;
+    }
+
+    /* Asegúrate de que el botón no sea gigante si el texto es corto */
+    .btn--copy {
+        width: 100%;
+        max-width: 250px; /* Evita que el botón sea exageradamente ancho */
+        justify-content: center;
+    }
+
+    .btn--primary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
