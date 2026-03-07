@@ -7,7 +7,7 @@ Portafolio web developer Fullstack / Software / apps moviles
 
 Repositorio oficial de mi portafolio profesional. Un sitio diseñado bajo el concepto de **Privacy by Design**, enfocado en mostrar soluciones FullStack, aplicaciones móviles (PWA) y auditoría de seguridad básica.
 
-🚀 **Live Demo:** [https://Samufer.github.io](https://Samufer.github.io/portfolio/)
+🚀 **Live Demo:** [https://Samufer.github.io](https://Samufer.github.io)
 
 ---
 
