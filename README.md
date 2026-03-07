@@ -1,14 +1,13 @@
 # samufer.github.io
 Portafolio web developer Fullstack / Software / apps moviles
 
-# 🛡️ SamuferDev | FullStack Portfolio
+# 🛡️ SamuferDev | FullStack Porfolio
 
-[![License: MIT](https://img.shields.io)](https://opensource.org)
-[![Build Status](https://img.shields.io)](https://github.com[tu-usuario]/portfolio/graphs/commit-activity)
+[!License: MIT](https://opensource.org)
 
 Repositorio oficial de mi portafolio profesional. Un sitio diseñado bajo el concepto de **Privacy by Design**, enfocado en mostrar soluciones FullStack, aplicaciones móviles (PWA) y auditoría de seguridad básica.
 
-🚀 **Live Demo:** [https://[tu-usuario].github.io/portfolio/](https://[tu-usuario].github.io/portfolio/)
+🚀 **Live Demo:** [https://Samufer.github.io](https://Samufer.github.io/portfolio/)
 
 ---
 
